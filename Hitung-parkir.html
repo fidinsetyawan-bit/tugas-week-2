@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitung Parkir Sederhana</title>
+</head>
+<body>
+
+    <h2> Biaya Parkir Kendaraan</h2>
+
+    <label for="jenis">Jenis Kendaraan:</label>
+    <select id="jenis">
+        <option value="">-- Pilih Kendaraan --</option>
+        <option value="mobil">Mobil</option>
+        <option value="motor">Motor</option>
+    </select>
+    <br><br>
+
+    <label for="lama">Lama Parkir (Jam):</label>
+    <input type="number" id="lama" placeholder="Masukkan angka...">
+    <br><br>
+
+    <button onclick="hitungBiaya()">Hitung Biaya</button>
+
+    <h3 id="hasil"></h3>
+
+    <script>
+        function hitungBiaya() {
+            const jenis = document.getElementById('jenis').value;
+            const lama = parseInt(document.getElementById('lama').value);
+            let totalBiaya = 0;
+
+            // perhitungan biaya parkir
+            if (jenis === 'mobil') {
+                totalBiaya = 5000; 
+                if (lama > 1) {
+                    totalBiaya = totalBiaya + (lama - 1) * 2000;
+                }
+            } else if (jenis === 'motor') {
+                totalBiaya = 2000;
+                if (lama > 1) {
+                    totalBiaya = totalBiaya + (lama - 1) * 1000;
+                }
+            }
+            
+            const elemenHasil = document.getElementById('hasil');
+
+            if (totalBiaya > 0) {
+                elemenHasil.innerText = `Total biaya parkir adalah: Rp ${totalBiaya}`;
+            } else {
+                elemenHasil.innerText = 'Silakan pilih jenis kendaraan dan masukkan lama parkir.';
+            }
+        }
+    </script>
+
+</body>
+</html>
